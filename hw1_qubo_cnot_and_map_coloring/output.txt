@@ -1,0 +1,41 @@
+--- MAP COLORING LOG ---
+
+ testing with 5 colors 
+Lowest energy found: 0.0
+Success: the graph can be colored with 5 colors
+
+ testing with 4 colors 
+Lowest energy found: 0.0
+Success: the graph can be colored with 4 colors
+
+ testing with 3 colors 
+Lowest energy found: 0.0
+Success: the graph can be colored with 3 colors
+
+Valid color assignment for minimum 3 colors:
+AK: Color 1
+WA: Color 2
+ID: Color 1
+MT: Color 2
+ND: Color 1
+MN: Color 0
+MI: Color 2
+OH: Color 0
+PA: Color 2
+NY: Color 0
+VT: Color 1
+NH: Color 0
+ME: Color 1
+YT: Color 2
+BC: Color 0
+AB: Color 1
+SK: Color 0
+MB: Color 2
+ON: Color 1
+QC: Color 2
+NB: Color 0
+
+ testing with 2 colors 
+Lowest energy found: 10.0
+Fail: 2 colors is not enough to hit an energy of 0.0.
+The minimum number of colors required is 3.

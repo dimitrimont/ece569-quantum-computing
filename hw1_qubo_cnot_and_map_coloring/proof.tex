@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\title{Proof of Impossibility: 3-Qubit QUBO for CNOT Gate}
+\author{Homework 1}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Problem Statement}
+We want to prove that there is no valid Hamiltonian (QUBO formulation) for the CNOT (XOR) relation $c = a \oplus b$ using only the 3 qubits $a, b, c$.
+
+\section*{Formal Proof}
+Let the general energy function for a 3-qubit QUBO be given by:
+\[ E(a, b, c) = h_a a + h_b b + h_c c + J_{ab} a b + J_{ac} a c + J_{bc} b c + K \]
+where $a, b, c \in \{0, 1\}$.
+
+For this function to correctly model the CNOT relation, all valid configurations must correspond to the ground state energy. Without loss of generality, we can set this minimum ground state energy to 0. All invalid configurations must have an energy strictly greater than 0.
+
+The valid states for $c = a \oplus b$ are $(a, b, c) \in \{(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)\}$.
+Setting their energies to 0 gives the following system of equations:
+\begin{align}
+E(0,0,0) &= K = 0 \implies K = 0 \\
+E(0,1,1) &= h_b + h_c + J_{bc} = 0 \implies J_{bc} = -h_b - h_c \\
+E(1,0,1) &= h_a + h_c + J_{ac} = 0 \implies J_{ac} = -h_a - h_c \\
+E(1,1,0) &= h_a + h_b + J_{ab} = 0 \implies J_{ab} = -h_a - h_b 
+\end{align}
+
+Now, consider the invalid configurations. Their energies must be strictly positive. Specifically:
+\begin{align}
+E(0,0,1) &= h_c > 0 \\
+E(0,1,0) &= h_b > 0 \\
+E(1,0,0) &= h_a > 0 
+\end{align}
+
+Finally, let us evaluate the energy of the invalid configuration $a=1, b=1, c=1$, which must also be strictly positive ($E(1,1,1) > 0$):
+\[ E(1,1,1) = h_a + h_b + h_c + J_{ab} + J_{ac} + J_{bc} \]
+
+Substituting the interaction terms ($J_{ab}, J_{ac}, J_{bc}$) derived from equations (2)-(4) into the expression:
+\begin{align*}
+E(1,1,1) &= h_a + h_b + h_c + (-h_a - h_b) + (-h_a - h_c) + (-h_b - h_c) \\
+&= h_a + h_b + h_c - 2h_a - 2h_b - 2h_c \\
+&= - (h_a + h_b + h_c)
+\end{align*}
+
+From equations (5)-(7), we established that $h_a > 0$, $h_b > 0$, and $h_c > 0$. 
+Therefore, their sum is positive: $h_a + h_b + h_c > 0$.
+This implies that:
+\[ E(1,1,1) = - (h_a + h_b + h_c) < 0 \]
+
+This contradicts our requirement that the invalid state $(1,1,1)$ must have an energy greater than 0. 
+Thus, the system of equations is overconstrained and has no solution. A valid Hamiltonian for the CNOT gate using only 3 qubits does not exist, which necessitates the use of at least one ancilla qubit.
+
+\end{document}

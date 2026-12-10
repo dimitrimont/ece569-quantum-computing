@@ -1,0 +1,10 @@
+qiskit>=2.0
+qiskit-aer>=0.17
+qiskit-ibm-runtime>=0.30
+dwave-ocean-sdk>=6.0
+dimod>=0.12
+dwave-neal>=0.6
+rustworkx>=0.15
+scipy>=1.10
+numpy>=1.24
+matplotlib>=3.7

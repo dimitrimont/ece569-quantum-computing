@@ -1,0 +1,7 @@
+Input by Alice (string): 
+hello, quantum
+hello, quantum
+Input by Alice (string): 
+hello, quantum
+h%lln,`aq`ntui
+X=50% because Eves measurement makes Bobs bit random.
